@@ -185,10 +185,10 @@ async def main() -> None:
     bot = Bot(token=config.BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     await set_commands(bot)
     dispatcher = Dispatcher(storage=SQLiteStorage(db.DB_PATH))
-    # Bridge citizen reports and status updates with the municipal Supabase panel.
-    dispatcher.callback_query.outer_middleware(PanelSyncMiddleware())
-    dispatcher.callback_query.outer_middleware(ConfirmationDedupMiddleware(ttl_seconds=180))
+    # Enforce authorization before deduplication or external synchronization.
     dispatcher.callback_query.outer_middleware(CallbackSecurityMiddleware())
+    dispatcher.callback_query.outer_middleware(ConfirmationDedupMiddleware(ttl_seconds=180))
+    dispatcher.callback_query.outer_middleware(PanelSyncMiddleware())
     dispatcher.include_router(citizen_identity.router)
     dispatcher.include_router(survey.router)
     dispatcher.include_router(ai_memory_router)

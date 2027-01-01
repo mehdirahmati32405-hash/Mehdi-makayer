@@ -8,7 +8,7 @@ from urllib import request
 from urllib.error import HTTPError, URLError
 
 OPENAI_API_URL = "https://api.openai.com/v1/responses"
-OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna").strip() or "gpt-6-luna"
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
 REQUEST_TIMEOUT_SECONDS = 35
 MAX_ANSWER_TOKENS = 1200
 
